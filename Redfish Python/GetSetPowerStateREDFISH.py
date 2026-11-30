@@ -84,7 +84,7 @@ def set_power_state():
     else:
         headers = {'content-type': 'application/json'}
         response = requests.post(url, data=json.dumps(payload), headers=headers, verify=verify_cert, auth=(idrac_username, idrac_password))
-    if response.status_code == 204:
+    if response.status_code == 200 or response.status_code == 204:
         logging.info("\n- PASS, status code %s returned, server power state successfully set to \"%s\"\n" % (response.status_code, args["set"]))
     else:
         logging.error("\n- FAIL, Command failed, status code %s returned\n" % response.status_code)
